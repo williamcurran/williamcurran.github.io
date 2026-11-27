@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Curran — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scan-line"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <span class="nav-id">WC_PORTFOLIO<span class="blink">_</span></span>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="William_Curran_Resume.pdf" target="_blank" class="nav-cta">Resume ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-label">// Robotics · Systems · Control · Vision</p>
+      <h1>William<br>Curran</h1>
+      <p class="hero-sub">I build systems end-to-end — from CAD and fabrication to embedded control and computer vision. My work lives at the intersection of mechanical design, electronics, and software.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="img-frame">
+        <img src="unnamed.jpg" alt="William Curran" />
+        <div class="img-corner tl"></div>
+        <div class="img-corner tr"></div>
+        <div class="img-corner bl"></div>
+        <div class="img-corner br"></div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">2</span><span class="stat-l">Robotic Arms</span></div>
+        <div class="stat"><span class="stat-n">1</span><span class="stat-l">Neural Fab Rig</span></div>
+        <div class="stat"><span class="stat-n">∞</span><span class="stat-l">Iterations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-label">// 01 — Selected Projects</div>
+
+    <!-- PROJECT 01 FEATURED — NEURAL ELECTRODE FABRICATOR -->
+    <article class="project project--featured">
+      <div class="proj-header">
+        <span class="proj-num">01</span>
+        <h2>Neural Electrode Fabricator</h2>
+        <div class="proj-tags">
+          <span>Arduino Mega</span><span>Laser</span><span>Motion Control</span><span>Python</span><span>Data Logging</span><span>Microscopy</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-copy">
+          <p class="proj-lead">A precision laser rig for processing microelectrode wire, with built-in data collection for testing how different motions affect the wire.</p>
+          <p>The rig works with extremely fine wires — multiple material types, each under 20 µm in diameter — of the kind used to build neural microelectrodes. A wire is held on a motorized linear stage and processed with a PWM-controlled laser. It can cut the tip to a very sharp point and strip the insulation to a set length without damaging the conductor underneath.</p>
+          <p>All testing is done on the wires themselves. Every run is logged automatically to CSV, and any motion profile — speed in mm/s, power as a percentage, single or dual pass — takes only a short command to run, so it is quick to test a motion and see how it affects the wire.</p>
+          <div class="list-label">Key components</div>
+          <ul>
+            <li>Arduino Mega controller</li>
+            <li>NEMA 17 stepper on a precision linear stage</li>
+            <li>450 nm PWM-controlled diode laser module</li>
+            <li>Custom firmware for easy motion and power testing</li>
+            <li>Python serial logger for automatic CSV data collection</li>
+            <li>Microscope for wire imaging and inspection</li>
+          </ul>
+        </div>
+        <div class="proj-media">
+          <!-- 2x2 GRID: photo, photo, VIDEO (bottom-left), photo -->
+          <div class="img-grid-4">
+            <figure>
+              <img src="IMG_6230.jpeg" alt="Neural electrode fabricator, front view" />
+              <figcaption>Fabricator — front view</figcaption>
+            </figure>
+            <figure>
+              <img src="IMG_6231.jpeg" alt="Neural electrode fabricator, angled view" />
+              <figcaption>Fabricator — angled view</figcaption>
+            </figure>
+            <figure>
+              <div class="video-wrap video-wrap--cell">
+                <iframe src="https://www.youtube.com/embed/KKuG1z_LGyo?autoplay=1&mute=1&loop=1&playlist=KKuG1z_LGyo&playsinline=1" title="Neural Electrode Fabricator" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              </div>
+              <figcaption>Rig in operation</figcaption>
+            </figure>
+            <figure>
+              <img src="Screenshot 2026-07-20 144228.png" alt="Microscope image of a laser-sharpened wire tip" />
+              <figcaption>Sharpened wire tip</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 02 — INDUSTRIAL ROBOTIC ARM -->
+    <article class="project">
+      <div class="proj-header">
+        <span class="proj-num">02</span>
+        <h2>Industrial Robotic Arm <span class="tag-experimental">In Progress</span></h2>
+        <div class="proj-tags">
+          <span>ESP32-S3</span><span>NEMA 17</span><span>TMC2209</span><span>Planetary Gearbox</span><span>PlatformIO</span><span>Motion Control</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-copy">
+          <p class="proj-lead">A six-axis stepper-driven arm built for brute strength and repeatable motion.</p>
+          <p>Six NEMA 17 steppers, each driven through a custom 64:1 three-stage planetary gearbox, give every joint high torque and fine positional resolution — the strength the direct-drive prototype below couldn't offer. Stepper-based motion returns to the same positions run after run, and an ESP32-S3 generates the step pulses for all six axes in real time. The mechanical and electrical builds are complete; the software is what I'm developing now.</p>
+          <div class="list-label">Key components</div>
+          <ul>
+            <li>ESP32-S3 real-time motion controller</li>
+            <li>6× NEMA 17 steppers with 6× TMC2209 drivers</li>
+            <li>3-stage 64:1 planetary gearbox, 3D printed</li>
+            <li>Custom perfboard driver layout, 12 V motor supply</li>
+            <li>PlatformIO firmware (in development)</li>
+          </ul>
+        </div>
+        <div class="proj-media">
+          <!-- TOP ROW: two portrait photos -->
+          <div class="img-grid-2 img-grid-portrait">
+            <figure>
+              <img src="IMG_6241.jpeg" alt="Six-axis industrial robotic arm, side view" />
+              <figcaption>Arm — side view</figcaption>
+            </figure>
+            <figure>
+              <img src="IMG_6242.jpeg" alt="Six-axis industrial robotic arm, angled view" />
+              <figcaption>Arm — angled view</figcaption>
+            </figure>
+          </div>
+          <!-- BOTTOM: wide photo (rotated 90° CCW) -->
+          <figure class="single-img single-img--43">
+            <img src="IMG_6243_rotated.jpeg" alt="Driver wiring and 12 V power supply for the arm" />
+            <figcaption>Driver wiring + power supply</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- DESIGN PROGRESSION -->
+      <div class="proj-progress">
+        <div class="list-label">Design progression</div>
+        <p class="progress-intro">
+          Every build exposed a weakness the next one had to solve. I keep reworking the
+          mechanics, electronics and control until the arm meets the standard I set for it.
+        </p>
+
+        <div class="progress-grid">
+
+          <!-- ITERATION 1 -->
+          <figure class="progress-step">
+            <div class="progress-img">
+              <img src="FILENAME_1_HERE.jpg" alt="Early version of my robotic arm" />   <!-- << put image file name here -->
+              <span class="progress-badge">01</span>
+            </div>
+            <figcaption>
+              <strong>Iteration 01</strong>
+              <span>Early build</span>   <!-- << edit the one-line description -->
+            </figcaption>
+          </figure>
+
+          <!-- ITERATION 2 -->
+          <figure class="progress-step">
+            <div class="progress-img">
+              <img src="FILENAME_2_HERE.jpg" alt="Redesigned version of my robotic arm" />   <!-- << put image file name here -->
+              <span class="progress-badge">02</span>
+            </div>
+            <figcaption>
+              <strong>Iteration 02</strong>
+              <span>Redesign</span>   <!-- << edit the one-line description -->
+            </figcaption>
+          </figure>
+
+          <!-- ITERATION 3 -->
+          <figure class="progress-step">
+            <div class="progress-img">
+              <img src="FILENAME_3_HERE.jpg" alt="Latest version of my robotic arm" />   <!-- << put image file name here -->
+              <span class="progress-badge">03</span>
+            </div>
+            <figcaption>
+              <strong>Iteration 03</strong>
+              <span>Latest build</span>   <!-- << edit the one-line description -->
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <div class="proj-tags progress-tags">
+          <span>Arduino</span><span>ESP32</span><span>Raspberry Pi</span><span>NEMA 17</span><span>TMC2209</span><span>MG996R</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 03 — TELEOPERATED ROBOTIC MANIPULATOR -->
+    <article class="project">
+      <div class="proj-header">
+        <span class="proj-num">03</span>
+        <h2>Teleoperated Robotic Manipulator</h2>
+        <div class="proj-tags">
+          <span>Python</span><span>MediaPipe</span><span>Arduino</span><span>MG996R</span><span>SolidWorks</span><span>3D Print</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-copy">
+          <p class="proj-lead">A 4-DOF robotic arm that mirrors live hand motion in real time — from camera to servo, in one integrated pipeline.</p>
+          <p>MediaPipe extracts hand landmarks via Python, which serializes joint angles to an Arduino controlling MG996R servos. Structural components are custom-designed in SolidWorks and 3D printed. Key engineering challenges: insufficient holding torque and mechanical wobble under load, resolved by shortening arm length to reduce joint moment and redesigning link geometry for rigidity.</p>
+          <ul>
+            <li>4-DOF arm designed around MG996R servo actuation</li>
+            <li>Python + MediaPipe pipeline → serial → live servo control</li>
+            <li>Iterated 3D printed components to eliminate oscillation and instability</li>
+          </ul>
+        </div>
+        <div class="proj-media">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/6DvgviJWuvk?autoplay=1&mute=1&loop=1&playlist=6DvgviJWuvk&playsinline=1" title="Teleoperated Robotic Manipulator" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+          <div class="img-grid-2">
+            <figure>
+              <img src="Screenshot 2026-03-10 013716.png" alt="4-DOF arm front view" />
+              <figcaption>Final assembly</figcaption>
+            </figure>
+            <figure>
+              <img src="IMG_4066.jpg" alt="Arm side view with electronics" />
+              <figcaption>Links + electronics</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-label">// 02 — Core Strengths</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⬡</div>
+        <h3>Mechanical Design</h3>
+        <p>SolidWorks — robotics structures, actuator layouts, linkages, custom parts, system packaging, and fabrication-ready CAD.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⬡</div>
+        <h3>Electrical + Embedded</h3>
+        <p>Servos, steppers, Arduinos, Raspberry Pis, sensors, wiring, and full actuator integration from schematic to running hardware.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⬡</div>
+        <h3>Software + Vision</h3>
+        <p>Python for robotics workflows — computer vision pipelines, control logic, serial communication, and rapid prototyping.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-label">// 03 — Links</div>
+    <div class="contact-row">
+      <a href="William_Curran_Resume.pdf" target="_blank" class="contact-card">
+        <span class="contact-type">Resume</span>
+        <span class="contact-val">Open PDF ↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/william-curran-8b45a8381" target="_blank" class="contact-card">
+        <span class="contact-type">LinkedIn</span>
+        <span class="contact-val">william-curran ↗</span>
+      </a>
+      <a href="mailto:willrcurran10@gmail.com" class="contact-card">
+        <span class="contact-type">Email</span>
+        <span class="contact-val">willrcurran10@gmail.com</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>William Curran — Systems Portfolio</span>
+    <span class="footer-r">Built from scratch.</span>
+  </footer>
+
+</body>
+</html>
