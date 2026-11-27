@@ -682,3 +682,106 @@ footer {
 .single-img.single-img--43 img {
   aspect-ratio: 4 / 3;
 }
+
+/* Industrial arm: design progression strip */
+.proj-progress {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 64ch;
+  margin: 10px 0 22px;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.progress-step {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.progress-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-img img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: grayscale(15%);
+  transition: filter 0.3s;
+}
+
+.progress-step:hover .progress-img img {
+  filter: grayscale(0%);
+}
+
+.progress-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #07080a;
+  background: var(--accent);
+  padding: 3px 8px;
+  font-weight: 700;
+}
+
+.progress-step figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-step figcaption strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.progress-step figcaption span {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* arrow between steps (desktop only) */
+.progress-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 34%;
+  right: -22px;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 1.1rem;
+  z-index: 2;
+}
+
+.progress-tags {
+  margin-top: 20px;
+}
+
+@media (max-width: 860px) {
+  .progress-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .progress-step:not(:last-child)::after {
+    display: none;
+  }
+}
